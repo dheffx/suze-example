@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10163a">
+  <title>Multiplication Mission</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="mission-header">
+      <p class="eyebrow">FLIGHT TRAINING <span aria-hidden="true">✦</span></p>
+      <h1>Multiplication<br><em>Mission</em></h1>
+      <p>Solve nine multiplication facts to crack the launch code and send your rocket into orbit.</p>
+      <div class="space-art" aria-hidden="true">
+        <span class="orbit"></span>
+        <span class="star star-one">✦</span>
+        <span class="star star-two">✧</span>
+        <span class="star star-three">✦</span>
+        <span class="rocket">🚀</span>
+      </div>
+    </header>
+
+    <main>
+      <div class="mission-grid">
+        <section class="card problem-card" aria-labelledby="problem-title">
+          <div class="progress-heading">
+            <h2 id="problem-title">Fact 1 of 9</h2>
+            <span id="progress-count">0 solved</span>
+          </div>
+          <progress id="mission-progress" aria-label="Facts solved" value="0" max="9"></progress>
+          <div id="fact-stage">
+            <p class="equation" id="equation">3 × 8</p>
+            <form id="fact-form">
+              <label for="answer">Your product</label>
+              <div class="input-row">
+                <input id="answer" name="answer" type="text" inputmode="numeric" maxlength="3" autocomplete="off" required aria-describedby="fact-feedback">
+                <button type="submit" id="fact-button">Check answer <span aria-hidden="true">→</span></button>
+              </div>
+            </form>
+          </div>
+          <p class="feedback" id="fact-feedback" role="status"></p>
+          <section id="code-stage" hidden aria-labelledby="code-title">
+            <h3 id="code-title" tabindex="-1">Ready to launch?</h3>
+            <p>Read your collected letters in order to find the launch code.</p>
+            <form id="code-form">
+              <label for="code-answer">Launch code</label>
+              <div class="input-row">
+                <input id="code-answer" type="text" maxlength="20" autocomplete="off" autocapitalize="characters" required aria-describedby="code-feedback">
+                <button type="submit">Launch <span aria-hidden="true">↗</span></button>
+              </div>
+            </form>
+            <p class="feedback" id="code-feedback" role="status"></p>
+          </section>
+          <section id="success-stage" hidden aria-labelledby="success-title">
+            <h3 id="success-title" tabindex="-1">Liftoff! 🚀</h3>
+            <p>You cracked the code and launched your rocket!</p>
+            <button id="restart" type="button" class="secondary">Play again</button>
+          </section>
+        </section>
+
+        <section class="card decoder-card" aria-labelledby="decoder-title">
+          <h2 id="decoder-title">Launch code</h2>
+          <p>Each product unlocks one letter.</p>
+          <div class="code-letters" id="code-letters" aria-label="Collected letters"></div>
+          <details open>
+            <summary>Product decoder</summary>
+            <dl id="decoder"></dl>
+          </details>
+        </section>
+      </div>
+
+      <section class="card bonus-card" id="bonus" hidden aria-labelledby="bonus-title">
+        <h2 id="bonus-title"><span aria-hidden="true">✦</span> Bonus mission</h2>
+        <p>Find two different multiplication facts with a product of 36. Use factors from 2 to 10. Switching the order still counts as the same fact.</p>
+        <form id="bonus-form" aria-describedby="bonus-feedback">
+          <fieldset>
+            <legend>First fact</legend>
+            <label class="sr-only" for="bonus-a">First fact, first factor</label>
+            <input id="bonus-a" type="text" inputmode="numeric" maxlength="2" autocomplete="off" required>
+            <span aria-hidden="true">×</span>
+            <label class="sr-only" for="bonus-b">First fact, second factor</label>
+            <input id="bonus-b" type="text" inputmode="numeric" maxlength="2" autocomplete="off" required>
+          </fieldset>
+          <fieldset>
+            <legend>Second fact</legend>
+            <label class="sr-only" for="bonus-c">Second fact, first factor</label>
+            <input id="bonus-c" type="text" inputmode="numeric" maxlength="2" autocomplete="off" required>
+            <span aria-hidden="true">×</span>
+            <label class="sr-only" for="bonus-d">Second fact, second factor</label>
+            <input id="bonus-d" type="text" inputmode="numeric" maxlength="2" autocomplete="off" required>
+          </fieldset>
+          <button type="submit">Check bonus</button>
+        </form>
+        <p class="feedback" id="bonus-feedback" role="status"></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
